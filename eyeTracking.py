@@ -1,12 +1,12 @@
-# https://github.com/octerry/Vox
+# https://github.com/octerry/tv-head
 # Code by Octerry
 # Made On Earth By Humans
 
 import cv2
 import numpy as np
 
-SIZE = {"x":370,"y":260}
-START = {"x":120,"y":50}
+START = {"x":80,"y":40}
+SIZE = {"x":480-START["x"],"y":280-START["y"]}
 
 class Camera :
     def __init__(self):
@@ -26,19 +26,22 @@ class Camera :
         self.frame = self.frame[:,80:]
 
         gray = cv2.cvtColor(self.frame, cv2.COLOR_BGR2GRAY)
-        _, threshold = cv2.threshold(gray, 35, 255, cv2.THRESH_BINARY_INV)
+        
+        # Centre pondéré des pixels les plus sombres
+        ys, xs = np.where(gray < 35)
+        if xs.size > 0:
+            weights = (15 - gray[ys, xs]).astype(np.float64)
+            total_weight = weights.sum()
 
-        # Position moyenne de tous les pixels blancs du masque
-        ys, xs = np.where(threshold > 0)
-        kernel_size = 31
-        density = cv2.boxFilter(
-            threshold,
-            ddepth=-1,
-            ksize=(kernel_size, kernel_size),
-            normalize=True
-        )
-
-        _, max_value, _, (cx, cy) = cv2.minMaxLoc(density)
+            if total_weight > 0:
+                cx = int(round(np.sum(xs * weights) / total_weight))
+                cy = int(round(np.sum(ys * weights) / total_weight))
+            else:
+                cx = int(round(np.mean(xs)))
+                cy = int(round(np.mean(ys)))
+        else:
+            cx = 0
+            cy = 0
         posX = max((cx-START["x"]),0)
         posX /= SIZE["x"]
         posX = min(posX,1)
@@ -52,11 +55,6 @@ class Camera :
                 self.mid["x"] = posX
                 self.mid["y"] = posY
         cv2.circle(self.frame, (cx, cy), 5, (0, 0, 255), -1)
-
-
-        # on affiche le frame
-        # cv2.imshow("threshold", threshold)
-        # cv2.imshow('frame', self.frame)
 
         if cv2.waitKey(1) & 0xFF == ord('f'):
             self.mid["x"] = posX
