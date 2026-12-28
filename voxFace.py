@@ -3,11 +3,8 @@
 # Made On Earth By Humans
 
 import pygame, math
-import os
 from pyvidplayer2 import Video
 from enum import Enum
-
-os.environ["SDL_VIDEODRIVER"] = "wayland"   # sinon essaie "x11"
 
 class voxState(Enum):
     DEFAULT = 0
