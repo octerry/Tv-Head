@@ -2,10 +2,12 @@
 # Code by Octerry
 # Made On Earth By Humans
 
-import pygame, os, random
+import pygame, math, os, random
 from screeninfo import get_monitors
 from pyvidplayer2 import Video
 from enum import Enum
+
+SCREEN = 0
 
 class eyesState(Enum):
     DEFAULT = 0
@@ -60,6 +62,8 @@ class Main:
 
         self.firstRun = True
 
+        self.loadingRotation = 0
+
         self.backgroundSetup()
 
         self.joysticks = []
@@ -81,8 +85,16 @@ class Main:
         self.importVideos()
 
     def setLoadingScreenAt(self, p):
-        width = p * self.screen.get_width()
-        pygame.draw.rect(self.screen, (239, 238, 231), (0,0,width,self.screen.get_height()))
+        width = p * self.REAL_RECT.w
+
+        self.screen.fill((max((1-(3*p)),0) * 200, max((1-(4*p)),0) * 200, (1-p) * 200))
+        pygame.draw.rect(self.screen, (p * 240, p * 240, 240), (self.REAL_RECT.left,self. REAL_RECT.top, width, self.REAL_RECT.h))
+        self.screen.blit(self.puzzleVisionLogo, (self.REAL_RECT.left + self.REAL_RECT.w//2 - self.puzzleVisionLogo.get_width()//2, self.REAL_RECT.top + self.REAL_RECT.h//2 - self.puzzleVisionLogo.get_height()//2), None, pygame.BLEND_MULT)
+
+        self.loadingRotation += 1
+        image = pygame.transform.rotate(self.loadingImage, self.loadingRotation)
+        self.screen.blit(image,(self.REAL_RECT.left + self.ur(150, x=True) - image.get_width()/2, self.REAL_RECT.top + self.ur(150, y=True) - image.get_height()/2))
+
         pygame.display.update()
 
     def backgroundSetup(self):
@@ -92,10 +104,17 @@ class Main:
         br = self.ur((1570,1050), x=True, y=True)
         bl = self.ur((130,1050), x=True, y=True)
         self.bgPolygon = [tl,tr,br,bl]
-        self.setLoadingScreenAt(.2)
 
     def importSprites(self):
+        # LOADING
+        self.loadingImage = pygame.image.load("source/puzzles_loading.svg").convert_alpha()
+        self.loadingImage = pygame.transform.scale(self.loadingImage, self.ur([200, 200], x=True, y=True))
+        self.puzzleVisionLogo = pygame.image.load("source/puzzlevision.png").convert_alpha()
+        self.puzzleVisionLogo = pygame.transform.scale(self.puzzleVisionLogo, self.ur([942, 300], x=True, y=True))
+
         self.importTechnicals()
+
+        self.importDisappointed()
 
         self.importVideos()
 
@@ -126,7 +145,28 @@ class Main:
             opacity = 255 * (1 - radius / (self.gradientBounds // 2))
             color = (239, 238, 231, int(opacity))
             pygame.draw.circle(self.gradientSurface, color, center, radius)
-        self.setLoadingScreenAt(.1)
+            self.setLoadingScreenAt((self.gradientBounds//2 - radius) / (self.gradientBounds//2))
+
+    def importDisappointed(self):
+        # FOREHEAD
+        self.disappointedForeheadImage = pygame.image.load("source/puzzles_disappointed_forehead.svg").convert_alpha()
+        self.disappointedForeheadImage = pygame.transform.scale(self.disappointedForeheadImage, self.ur([825, 64], x=True, y=True))
+
+        # EYES
+        self.disappointedLeftEyeImage = pygame.image.load("source/puzzles_disappointed_lefteye.svg").convert_alpha()
+        self.disappointedLeftEyeImage = pygame.transform.scale(self.disappointedLeftEyeImage, self.ur([534, 316], x=True, y=True))
+        self.disappointedRightEyeImage = pygame.image.load("source/puzzles_disappointed_righteye.svg").convert_alpha()
+        self.disappointedRightEyeImage = pygame.transform.scale(self.disappointedRightEyeImage, self.ur([270, 266], x=True, y=True))
+
+        # MOUTH
+        self.disappointedMouthImage = pygame.image.load("source/puzzles_disappointed_mouth.svg").convert_alpha()
+        self.disappointedMouthImage = pygame.transform.scale(self.disappointedMouthImage, self.ur([1099, 19], x=True, y=True))
+        self.disappointedLeftCheekImage = pygame.image.load("source/puzzles_disappointed_leftcheek.svg").convert_alpha()
+        self.disappointedLeftCheekImage = pygame.transform.scale(self.disappointedLeftCheekImage, self.ur([50, 84], x=True, y=True))
+        self.disappointedRightCheekImage = pygame.image.load("source/puzzles_disappointed_rightcheek.svg").convert_alpha()
+        self.disappointedRightCheekImage = pygame.transform.scale(self.disappointedRightCheekImage, self.ur([22, 54], x=True, y=True))
+        self.disappointedLipImage = pygame.image.load("source/puzzles_disappointed_lip.svg").convert_alpha()
+        self.disappointedLipImage = pygame.transform.scale(self.disappointedLipImage, self.ur([308, 19], x=True, y=True))
     
     def importVideos(self):
         ## Noise video
@@ -196,6 +236,8 @@ class Main:
                 self.showNoSignal()
             case globalState.BLANK_LIGHT :
                 self.showBlankLight()
+            case globalState.DISAPPOINTED :
+                self.showDisappointed()
 
         # Afficher les changements
         pygame.display.update()
@@ -269,6 +311,40 @@ class Main:
         pos = (self.REAL_RECT.left + self.REAL_RECT.w/2 - self.gradientSurface.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.gradientSurface.get_height()/2)
         self.screen.blit(self.gradientSurface, pos)
 
+    def showDisappointed(self):
+        pos = self.ur((386,67), True, True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * 50
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * 25
+        self.screen.blit(self.disappointedForeheadImage, pos)
+
+        pos = self.ur((291,249), True, True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * (300 if self.eyeShiftRatioX > 0 else 250)
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * 100
+        self.screen.blit(self.disappointedLeftEyeImage, pos)
+
+        pos = self.ur((832,274), True, True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * (300 if self.eyeShiftRatioX < 0 else 250)
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * 100
+        self.screen.blit(self.disappointedRightEyeImage, pos)
+
+        mouthPos = [self.REAL_RECT.left + self.REAL_RECT.w//2 - self.disappointedMouthImage.get_width()//2, self.ur(650, y=True) + self.REAL_RECT.top]
+        mouthPos[0] += self.eyeShiftRatioX * 100
+        mouthPos[1] += self.eyeShiftRatioY * 50
+        self.screen.blit(self.disappointedMouthImage, mouthPos)
+
+        pos = [mouthPos[0] - self.disappointedLeftCheekImage.get_width(), self.ur(639, y=True) + self.REAL_RECT.top]
+        pos[1] += self.eyeShiftRatioY * 50
+        self.screen.blit(self.disappointedLeftCheekImage, pos)
+
+        pos = [mouthPos[0] + self.disappointedMouthImage.get_width(), self.ur(650, y=True) + self.REAL_RECT.top]
+        pos[1] += self.eyeShiftRatioY * 50
+        self.screen.blit(self.disappointedRightCheekImage, pos)
+
+        pos = self.ur((630, 704), True, True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * 100
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * 50
+        self.screen.blit(self.disappointedLipImage, pos)
+
     def run(self):
         while self.isRunning :
             self.handling_events()
@@ -293,7 +369,7 @@ class Main:
                 return finalValue if not x else [second, finalValue]
         else : return value
 
-x = get_monitors()[1].x
+x = get_monitors()[SCREEN].x
 y = 0
 os.environ['SDL_VIDEO_WINDOW_POS'] = f"{x},{y}"
 pygame.init()
