@@ -1579,7 +1579,7 @@ class Main:
                 currentValue = value if not y else value[0] ## Au cas où si c'est une liste
                 finalValue = (currentValue/1920) * self.screen.get_width()
                 if not y : return finalValue
-                else : second = finalValue;
+                else : second = finalValue
             if y:
                 currentValue = value if not x else value[1] ## Au cas où si c'est une liste
                 finalValue = (currentValue/1080) * self.screen.get_height()

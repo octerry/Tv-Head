@@ -113,6 +113,20 @@ class Main:
         self.standByImage = pygame.image.load("source/puzzles_stand_by.svg").convert_alpha()
         self.standByImage = pygame.transform.scale(self.standByImage, self.ur([1160, 936], x=True, y=True))
         self.standByPos = [self.REAL_RECT.left + self.REAL_RECT.w/2 - self.standByImage.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.standByImage.get_height()/2]
+
+        # NO SIGNAM
+        self.noSignalImage = pygame.image.load("source/puzzles_no_signal.svg").convert_alpha()
+        self.noSignalImage = pygame.transform.scale(self.noSignalImage, self.ur([972, 120], x=True, y=True))
+
+        # BLANK LIGHT RADIAL GRADIANT
+        self.gradientBounds = int(2 * self.REAL_RECT.w)
+        self.gradientSurface = pygame.Surface((self.gradientBounds, self.gradientBounds), pygame.SRCALPHA)
+        center = [self.gradientBounds / 2, self.gradientBounds / 2]
+        for radius in range(self.gradientBounds // 2, 0, -1):
+            opacity = 255 * (1 - radius / (self.gradientBounds // 2))
+            color = (239, 238, 231, int(opacity))
+            pygame.draw.circle(self.gradientSurface, color, center, radius)
+        self.setLoadingScreenAt(.1)
     
     def importVideos(self):
         ## Noise video
@@ -178,6 +192,10 @@ class Main:
                 self.showStatic()
             case globalState.PLEASE_STAND_BY :
                 self.showStandBy()
+            case globalState.NO_SIGNAL :
+                self.showNoSignal()
+            case globalState.BLANK_LIGHT :
+                self.showBlankLight()
 
         # Afficher les changements
         pygame.display.update()
@@ -239,6 +257,17 @@ class Main:
             self.standByPos[1] -= 1
 
         self.screen.blit(self.standByImage, self.standByPos)
+
+    def showNoSignal(self):
+        pygame.draw.polygon(self.screen, (2, 43, 255), self.bgPolygon)
+
+        pos = (self.REAL_RECT.left + self.REAL_RECT.w/2 - self.noSignalImage.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.noSignalImage.get_height()/2)
+        self.screen.blit(self.noSignalImage, pos)
+
+    def showBlankLight(self):
+        self.screen.fill((178, 174, 157))
+        pos = (self.REAL_RECT.left + self.REAL_RECT.w/2 - self.gradientSurface.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.gradientSurface.get_height()/2)
+        self.screen.blit(self.gradientSurface, pos)
 
     def run(self):
         while self.isRunning :
