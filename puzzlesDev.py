@@ -56,6 +56,8 @@ class Main:
 
         self.clock = pygame.time.Clock()
 
+        self.REAL_RECT = pygame.Rect(self.ur(50, x=True),self.ur(50, y=True),self.ur(1600, x=True),self.ur(1000,y=True))
+
         self.firstRun = True
 
         self.backgroundSetup()
@@ -70,7 +72,10 @@ class Main:
         self.currentMouth = mouthState.DEFAULT
         self.currentState = globalState.DEFAULT
 
-        self.volumeRatio = 0
+        self.volumeRatio = .5
+
+        self.standByPos = [0,0]
+        self.standByDirection = [0,0]
 
         self.importSprites()
         self.importVideos()
@@ -104,11 +109,15 @@ class Main:
         self.volumeSliderRect = self.volumeSliderImage.get_rect()
         self.volumeSliderRect.topleft = self.ur((300,600), x=True, y=True)
 
+        # STAND BY
+        self.standByImage = pygame.image.load("source/puzzles_stand_by.svg").convert_alpha()
+        self.standByImage = pygame.transform.scale(self.standByImage, self.ur([1160, 936], x=True, y=True))
+        self.standByPos = [self.REAL_RECT.left + self.REAL_RECT.w/2 - self.standByImage.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.standByImage.get_height()/2]
+    
     def importVideos(self):
         ## Noise video
         self.noiseVideo = Video("source/puzzles_noise.mp4")
         self.noiseVideo.resize(self.screen.get_size())
-        
 
     def handling_events(self):
         for event in pygame.event.get():
@@ -135,8 +144,18 @@ class Main:
                         if state < 0 : state = 8
                         self.currentState = globals[state]
                         break
+                    case self.RIGHT :
+                        if self.currentState == globalState.VOLUME :
+                            self.volumeRatio += 1/24 if self.volumeRatio < 1 else 0
+                        else :
+                            pass
+                    case self.LEFT :
+                        if self.currentState == globalState.VOLUME :
+                            self.volumeRatio -= 1/24 if self.volumeRatio > 0 else 0
+                        else :
+                            pass
                 if self.currentState == globalState.STATIC :
-                    self.noiseVideo.play()
+                    self.noiseVideo.restart()
                 else :
                     self.noiseVideo.pause()
 
@@ -157,6 +176,8 @@ class Main:
                 self.showVolume()
             case globalState.STATIC :
                 self.showStatic()
+            case globalState.PLEASE_STAND_BY :
+                self.showStandBy()
 
         # Afficher les changements
         pygame.display.update()
@@ -181,8 +202,6 @@ class Main:
 
         pygame.draw.polygon(self.volumeSliderImage, (0,0,0), (pos1,pos2,pos3))
 
-        self.volumeRatio += .003
-        if self.volumeRatio > 1 : self.volumeRatio = 0
         newRect = pygame.Rect(0,0,rect.w * self.volumeRatio,rect.h)
 
         pygame.draw.rect(self.volumeSliderImage, (255,255,255), newRect)
@@ -200,6 +219,26 @@ class Main:
             self.noiseVideo.restart()
 
         self.noiseVideo.draw(self.screen, (0,0))
+
+    def showStandBy(self):
+        pygame.draw.polygon(self.screen, (146, 146, 146), self.bgPolygon)
+
+        if random.randint(0,10) == 10 :
+            self.standByDirection = [self.REAL_RECT.left + self.REAL_RECT.w/2 - self.standByImage.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.standByImage.get_height()/2]
+            self.standByDirection[0] += random.randint(-30,30)
+            self.standByDirection[1] += random.randint(-30,30)
+
+        if self.standByDirection[0] > self.standByPos[0] :
+            self.standByPos[0] += 2
+        elif self.standByDirection[0] < self.standByPos[0] :
+            self.standByPos[0] -= 2
+
+        if self.standByDirection[1] > self.standByPos[1] :
+            self.standByPos[1] += 1
+        elif self.standByDirection[1] < self.standByPos[1] :
+            self.standByPos[1] -= 1
+
+        self.screen.blit(self.standByImage, self.standByPos)
 
     def run(self):
         while self.isRunning :
