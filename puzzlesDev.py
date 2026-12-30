@@ -125,6 +125,8 @@ class Main:
         self.puzzleVisionLogo = pygame.image.load("source/puzzlevision.png").convert_alpha()
         self.puzzleVisionLogo = pygame.transform.scale(self.puzzleVisionLogo, self.ur([942, 300], x=True, y=True))
 
+        self.importDefault()
+
         self.importTechnicals()
 
         self.importDisappointed()
@@ -134,6 +136,18 @@ class Main:
         self.importGeneralMunchkinMan()
 
         self.importVideos()
+
+    def importDefault(self):
+        # DEFAULT EYES
+        self.defaultLeftEyeImage = self.loadImage("source/puzzles_default_lefteye.svg",[317, 528])
+        self.defaultRightEyeImage = self.loadImage("source/puzzles_default_righteye.svg",[191, 392])
+
+        # HAPPY EYES
+        self.happyLeftEyeImage = self.loadImage("source/puzzles_happy_lefteye.svg",[278, 499])
+        self.happyRightEyeImage = self.loadImage("source/puzzles_happy_righteye.svg",[274, 464])
+
+        self.happyLeftStarImage = self.loadImage("source/puzzles_happy_leftstar.svg",[149, 147])
+        self.happyRightStarImage = self.loadImage("source/puzzles_happy_rightstar.svg",[231, 229])
 
     def importTechnicals(self):
         # ICON VOLUME
@@ -150,7 +164,7 @@ class Main:
         self.standByImage = pygame.transform.scale(self.standByImage, self.ur([1160, 936], x=True, y=True))
         self.standByPos = [self.REAL_RECT.left + self.REAL_RECT.w/2 - self.standByImage.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.standByImage.get_height()/2]
 
-        # NO SIGNAM
+        # NO SIGNAL
         self.noSignalImage = pygame.image.load("source/puzzles_no_signal.svg").convert_alpha()
         self.noSignalImage = pygame.transform.scale(self.noSignalImage, self.ur([972, 120], x=True, y=True))
 
@@ -245,6 +259,7 @@ class Main:
 
             if event.type == pygame.JOYBUTTONDOWN:
                 globals = [ globalState.DEFAULT, globalState.VOLUME, globalState.STATIC, globalState.PLEASE_STAND_BY, globalState.NO_SIGNAL, globalState.BLANK_LIGHT, globalState.DISAPPOINTED, globalState.REALISTIC, globalState.LARRY]
+                eyes = [ eyesState.DEFAULT, eyesState.DOT, eyesState.LINER, eyesState.HAPPY, eyesState.CONFUSED, eyesState.SMIRK, eyesState.SUNGLASSES ]
                 match event.button:
                     case self.R1 :
                         state = globals.index(self.currentState)
@@ -262,12 +277,18 @@ class Main:
                         if self.currentState == globalState.VOLUME :
                             self.volumeRatio += 1/24 if self.volumeRatio < 1 else 0
                         else :
-                            pass
+                            eye = eyes.index(self.currentEyes)
+                            eye += 1
+                            if eye > 6 : eye = 0
+                            self.currentEyes = eyes[eye]
                     case self.LEFT :
                         if self.currentState == globalState.VOLUME :
                             self.volumeRatio -= 1/24 if self.volumeRatio > 0 else 0
                         else :
-                            pass
+                            eye = eyes.index(self.currentEyes)
+                            eye -= 1
+                            if eye < 0 : eye = 6
+                            self.currentEyes = eyes[eye]
                 if self.currentState == globalState.STATIC :
                     self.noiseVideo.restart()
                 else :
@@ -312,7 +333,42 @@ class Main:
         pygame.draw.polygon(self.screen, (239, 239, 231), self.bgPolygon)
 
     def showDefaultFace(self):
-        pass
+        match self.currentEyes :
+            case eyesState.DEFAULT :
+                eyeMovement = self.ur([140,60], True,True)            
+                
+                pos = self.ur([367, 65], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.defaultLeftEyeImage, pos)
+
+                pos = self.ur([880, 171], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.defaultRightEyeImage, pos)
+
+            case eyesState.HAPPY :
+                eyeMovement = self.ur([140,60], True,True)            
+
+                pos = self.ur([169, 137], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/2
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/2
+                self.screen.blit(self.happyLeftStarImage, pos)    
+
+                pos = self.ur([1113, 42], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/2
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/2
+                self.screen.blit(self.happyRightStarImage, pos)
+                
+                pos = self.ur([427, 78], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.happyLeftEyeImage, pos)
+
+                pos = self.ur([801, 119], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.happyRightEyeImage, pos)
 
     def showVolume(self):
         pygame.draw.polygon(self.screen, (0, 207, 225), self.bgPolygon)
@@ -515,6 +571,11 @@ class Main:
                 finalValue = (currentValue/1080) * self.screen.get_height()
                 return finalValue if not x else [second, finalValue]
         else : return value
+
+    def loadImage(self, url:str, pos:list) :
+        element = pygame.image.load(url).convert_alpha()
+        element = pygame.transform.scale(element, self.ur(pos, x=True, y=True))
+        return element
 
 x = get_monitors()[SCREEN].x
 y = 0
