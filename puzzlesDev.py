@@ -120,10 +120,8 @@ class Main:
 
     def importSprites(self):
         # LOADING
-        self.loadingImage = pygame.image.load("source/puzzles_loading.svg").convert_alpha()
-        self.loadingImage = pygame.transform.scale(self.loadingImage, self.ur([200, 200], x=True, y=True))
-        self.puzzleVisionLogo = pygame.image.load("source/puzzlevision.png").convert_alpha()
-        self.puzzleVisionLogo = pygame.transform.scale(self.puzzleVisionLogo, self.ur([942, 300], x=True, y=True))
+        self.loadingImage = self.loadImage("source/puzzles_loading.svg",[200, 200])
+        self.puzzleVisionLogo = self.loadImage("source/puzzlevision.png",[942, 300])
 
         self.importDefault()
 
@@ -160,10 +158,22 @@ class Main:
         self.linerLeftEyeImage = self.loadImage("source/puzzles_liner_lefteye.svg",[335,547])
         self.linerRightEyeImage = self.loadImage("source/puzzles_liner_righteye.svg",[273,486])
 
+        # CONFUSED EYES
+        self.confusedLeftEyeImage = self.loadImage("source/puzzles_confused_lefteye.svg",[415,352])
+        self.confusedRightEyeImage = self.loadImage("source/puzzles_confused_righteye.svg",[416,349])
+        
+        self.confusedLeftSweatImage = self.loadImage("source/puzzles_confused_leftsweat.svg",[103,96])
+        self.confusedRightSweatImage = self.loadImage("source/puzzles_confused_rightsweat.svg",[97,230])
+        
+        self.confusedForeheadImage = self.loadImage("source/puzzles_confused_forehead.svg",[910,64])        
+
+        # SMIRK EYES
+        self.smirkLeftEyeImage = self.loadImage("source/puzzles_smirk_lefteye.png",[541,590])
+        self.smirkRightEyeImage = self.loadImage("source/puzzles_smirk_righteye.png",[511,521])
+
     def importTechnicals(self):
         # ICON VOLUME
-        self.volumeIconImage = pygame.image.load("source/puzzles_volume.svg").convert_alpha()
-        self.volumeIconImage = pygame.transform.scale(self.volumeIconImage, self.ur([421, 386], x=True, y=True))
+        self.volumeIconImage = self.loadImage("source/puzzles_volume.svg",[421, 386])
 
         # SLIDER VOLUME
         self.volumeSliderImage = pygame.Surface( self.ur((1100,300), x=True, y=True), pygame.SRCALPHA, 32 )
@@ -171,13 +181,11 @@ class Main:
         self.volumeSliderRect.topleft = self.ur((300,600), x=True, y=True)
 
         # STAND BY
-        self.standByImage = pygame.image.load("source/puzzles_stand_by.svg").convert_alpha()
-        self.standByImage = pygame.transform.scale(self.standByImage, self.ur([1160, 936], x=True, y=True))
+        self.standByImage = self.loadImage("source/puzzles_stand_by.svg",[1160, 936])
         self.standByPos = [self.REAL_RECT.left + self.REAL_RECT.w/2 - self.standByImage.get_width()/2, self.REAL_RECT.top + self.REAL_RECT.h/2 - self.standByImage.get_height()/2]
 
         # NO SIGNAL
-        self.noSignalImage = pygame.image.load("source/puzzles_no_signal.svg").convert_alpha()
-        self.noSignalImage = pygame.transform.scale(self.noSignalImage, self.ur([972, 120], x=True, y=True))
+        self.noSignalImage = self.loadImage("source/puzzles_no_signal.svg",[972, 120])
 
         # BLANK LIGHT RADIAL GRADIANT
         self.gradientBounds = int(2 * self.REAL_RECT.w)
@@ -192,24 +200,17 @@ class Main:
 
     def importDisappointed(self):
         # FOREHEAD
-        self.disappointedForeheadImage = pygame.image.load("source/puzzles_disappointed_forehead.svg").convert_alpha()
-        self.disappointedForeheadImage = pygame.transform.scale(self.disappointedForeheadImage, self.ur([825, 64], x=True, y=True))
+        self.disappointedForeheadImage = self.loadImage("source/puzzles_disappointed_forehead.svg",[825, 64])
 
         # EYES
-        self.disappointedLeftEyeImage = pygame.image.load("source/puzzles_disappointed_lefteye.svg").convert_alpha()
-        self.disappointedLeftEyeImage = pygame.transform.scale(self.disappointedLeftEyeImage, self.ur([534, 316], x=True, y=True))
-        self.disappointedRightEyeImage = pygame.image.load("source/puzzles_disappointed_righteye.svg").convert_alpha()
-        self.disappointedRightEyeImage = pygame.transform.scale(self.disappointedRightEyeImage, self.ur([270, 266], x=True, y=True))
+        self.disappointedLeftEyeImage = self.loadImage("source/puzzles_disappointed_lefteye.svg",[534, 316])
+        self.disappointedRightEyeImage = self.loadImage("source/puzzles_disappointed_righteye.svg",[270, 266])
 
         # MOUTH
-        self.disappointedMouthImage = pygame.image.load("source/puzzles_disappointed_mouth.svg").convert_alpha()
-        self.disappointedMouthImage = pygame.transform.scale(self.disappointedMouthImage, self.ur([1099, 19], x=True, y=True))
-        self.disappointedLeftCheekImage = pygame.image.load("source/puzzles_disappointed_leftcheek.svg").convert_alpha()
-        self.disappointedLeftCheekImage = pygame.transform.scale(self.disappointedLeftCheekImage, self.ur([50, 84], x=True, y=True))
-        self.disappointedRightCheekImage = pygame.image.load("source/puzzles_disappointed_rightcheek.svg").convert_alpha()
-        self.disappointedRightCheekImage = pygame.transform.scale(self.disappointedRightCheekImage, self.ur([22, 54], x=True, y=True))
-        self.disappointedLipImage = pygame.image.load("source/puzzles_disappointed_lip.svg").convert_alpha()
-        self.disappointedLipImage = pygame.transform.scale(self.disappointedLipImage, self.ur([308, 19], x=True, y=True))
+        self.disappointedMouthImage = self.loadImage("source/puzzles_disappointed_mouth.svg",[1099, 19])
+        self.disappointedLeftCheekImage = self.loadImage("source/puzzles_disappointed_leftcheek.svg",[50, 84])
+        self.disappointedRightCheekImage = self.loadImage("source/puzzles_disappointed_rightcheek.svg",[22, 54])
+        self.disappointedLipImage = self.loadImage("source/puzzles_disappointed_lip.svg",[308, 19])
 
     def importRealistic(self):
         # REALISTIC
@@ -218,40 +219,28 @@ class Main:
 
     def importGeneralMunchkinMan(self):
         # EYEBROWS
-        self.larryLeftEyebrowImage = pygame.image.load("source/puzzles_obbygooby_lefteyebrow.svg").convert_alpha()
-        self.larryLeftEyebrowImage = pygame.transform.scale(self.larryLeftEyebrowImage, self.ur([488, 105], x=True, y=True))
-        self.larryRightEyebrowImage = pygame.image.load("source/puzzles_obbygooby_righteyebrow.svg").convert_alpha()
-        self.larryRightEyebrowImage = pygame.transform.scale(self.larryRightEyebrowImage, self.ur([510, 112], x=True, y=True))
+        self.larryLeftEyebrowImage = self.loadImage("source/puzzles_obbygooby_lefteyebrow.svg",[488, 105])
+        self.larryRightEyebrowImage = self.loadImage("source/puzzles_obbygooby_righteyebrow.svg",[510, 112])
 
         # LEFT EYE
-        self.larryLeftEyeImage = pygame.image.load("source/puzzles_obbygooby_lefteye.png").convert_alpha()
-        self.larryLeftEyeImage = pygame.transform.scale(self.larryLeftEyeImage, self.ur([423, 97], x=True, y=True))
-        self.larryLeftPupilImage = pygame.image.load("source/puzzles_obbygooby_leftpupil.svg").convert_alpha()
-        self.larryLeftPupilImage = pygame.transform.scale(self.larryLeftPupilImage, self.ur([157, 156], x=True, y=True))
+        self.larryLeftEyeImage = self.loadImage("source/puzzles_obbygooby_lefteye.png",[423, 97])
+        self.larryLeftPupilImage = self.loadImage("source/puzzles_obbygooby_leftpupil.svg",[157, 156])
 
         # RIGHT EYE
-        self.larryRightEyeImage = pygame.image.load("source/puzzles_obbygooby_righteye.png").convert_alpha()
-        self.larryRightEyeImage = pygame.transform.scale(self.larryRightEyeImage, self.ur([427, 97], x=True, y=True))
-        self.larryRightPupilImage = pygame.image.load("source/puzzles_obbygooby_rightpupil.png").convert_alpha()
-        self.larryRightPupilImage = pygame.transform.scale(self.larryRightPupilImage, self.ur([158, 156], x=True, y=True))
+        self.larryRightEyeImage = self.loadImage("source/puzzles_obbygooby_righteye.png",[427, 97])
+        self.larryRightPupilImage = self.loadImage("source/puzzles_obbygooby_rightpupil.png",[158, 156])
 
         # NOSE        
-        self.larryNoseImage = pygame.image.load("source/puzzles_obbygooby_nose.svg").convert_alpha()
-        self.larryNoseImage = pygame.transform.scale(self.larryNoseImage, self.ur([85, 268], x=True, y=True))
+        self.larryNoseImage = self.loadImage("source/puzzles_obbygooby_nose.svg",[85, 268])
 
         # MOUTH
-        self.larryMouthImage = pygame.image.load("source/puzzles_obbygooby_mouth.svg").convert_alpha()
-        self.larryMouthImage = pygame.transform.scale(self.larryMouthImage, self.ur([202, 16], x=True, y=True))
+        self.larryMouthImage = self.loadImage("source/puzzles_obbygooby_mouth.svg",[202, 16])
 
-        self.larryUpLipImage = pygame.image.load("source/puzzles_obbygooby_uplip.svg").convert_alpha()
-        self.larryUpLipImage = pygame.transform.scale(self.larryUpLipImage, self.ur([830, 147], x=True, y=True))
-        self.larryDownLipImage = pygame.image.load("source/puzzles_obbygooby_downlip.svg").convert_alpha()
-        self.larryDownLipImage = pygame.transform.scale(self.larryDownLipImage, self.ur([433, 99], x=True, y=True))
+        self.larryUpLipImage = self.loadImage("source/puzzles_obbygooby_uplip.svg",[830, 147])
+        self.larryDownLipImage = self.loadImage("source/puzzles_obbygooby_downlip.svg",[433, 99])
 
-        self.larryLeftCheekImage = pygame.image.load("source/puzzles_obbygooby_leftcheek.svg").convert_alpha()
-        self.larryLeftCheekImage = pygame.transform.scale(self.larryLeftCheekImage, self.ur([12, 57], x=True, y=True))
-        self.larryRightCheekImage = pygame.image.load("source/puzzles_obbygooby_rightcheek.svg").convert_alpha()
-        self.larryRightCheekImage = pygame.transform.scale(self.larryRightCheekImage, self.ur([18, 55], x=True, y=True))
+        self.larryLeftCheekImage = self.loadImage("source/puzzles_obbygooby_leftcheek.svg",[12, 57])
+        self.larryRightCheekImage = self.loadImage("source/puzzles_obbygooby_rightcheek.svg",[18, 55])
     
     def importVideos(self):
         ## Noise video
@@ -435,6 +424,50 @@ class Main:
                 pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
                 pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
                 self.screen.blit(self.happyRightEyeImage, pos)
+
+            case eyesState.CONFUSED :
+                eyeMovement = self.ur([140,60], True,True)            
+
+                pos = self.ur([347, 50], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/2
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/2
+                self.screen.blit(self.confusedForeheadImage, pos)   
+
+                pos = self.ur([62, 227], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/4
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/4
+                self.screen.blit(self.confusedLeftSweatImage, pos)
+
+                pos = self.ur([1415, 112], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/4
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/4
+                self.screen.blit(self.confusedRightSweatImage, pos)
+
+                pos = self.ur([296, 227], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.confusedLeftEyeImage, pos)
+
+                pos = self.ur([827, 229], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.confusedRightEyeImage, pos)
+
+            case eyesState.SMIRK :
+                eyeMovement = self.ur([140,60], True,True) 
+
+                leftEye = pygame.transform.flip(self.smirkLeftEyeImage, self.eyeShiftRatioX<-.1, False)
+                rightEye = pygame.transform.flip(self.smirkRightEyeImage, self.eyeShiftRatioX<-.1, False)
+
+                pos = self.ur([210, 42], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(leftEye, pos)
+
+                pos = self.ur([802, 42], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(rightEye, pos)
 
     def showVolume(self):
         pygame.draw.polygon(self.screen, (0, 207, 225), self.bgPolygon)
