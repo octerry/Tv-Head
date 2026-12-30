@@ -171,6 +171,9 @@ class Main:
         self.smirkLeftEyeImage = self.loadImage("source/puzzles_smirk_lefteye.png",[541,590])
         self.smirkRightEyeImage = self.loadImage("source/puzzles_smirk_righteye.png",[511,521])
 
+        # SUNGLASSES
+        self.sunglassesImage = self.loadImage("source/puzzles_sunglasses.png",[1600,641])
+
     def importTechnicals(self):
         # ICON VOLUME
         self.volumeIconImage = self.loadImage("source/puzzles_volume.svg",[421, 386])
@@ -468,6 +471,14 @@ class Main:
                 pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
                 pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
                 self.screen.blit(rightEye, pos)
+
+            case eyesState.SUNGLASSES :
+                eyeMovement = self.ur([40,20], True,True) 
+
+                pos = [self.REAL_RECT.top, self.REAL_RECT.left]
+                pos[0] += self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.sunglassesImage, pos)
 
     def showVolume(self):
         pygame.draw.polygon(self.screen, (0, 207, 225), self.bgPolygon)
