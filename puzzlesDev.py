@@ -8,6 +8,7 @@ from pyvidplayer2 import Video
 from enum import Enum
 
 SCREEN = 0
+DEVMODE = True
 
 class eyesState(Enum):
     DEFAULT = 0
@@ -34,7 +35,7 @@ class globalState(Enum):
     BLANK_LIGHT = 5
     DISAPPOINTED = 6
     REALISTIC = 7
-    MR_WINKY_WHIPPY_LIPPY_JIBIDY = 8
+    LARRY = 8
 
 class Main:
     def __init__(self, screen):
@@ -58,7 +59,7 @@ class Main:
 
         self.clock = pygame.time.Clock()
 
-        self.REAL_RECT = pygame.Rect(self.ur(50, x=True),self.ur(50, y=True),self.ur(1600, x=True),self.ur(1000,y=True))
+        self.REAL_RECT = pygame.Rect(self.ur(50, x=True),self.ur(50, y=True),self.ur(1602, x=True),self.ur(1002,y=True))
 
         self.firstRun = True
 
@@ -85,10 +86,22 @@ class Main:
         self.importVideos()
 
     def setLoadingScreenAt(self, p):
-        width = p * self.REAL_RECT.w
+        if (p < .3) :
+            width = (p*3) * self.REAL_RECT.w
+            height = 6
+        else :
+            width = self.REAL_RECT.w
+            height = 6 + (p-.3)*3/2 * self.REAL_RECT.h 
+
+        pos = [self.REAL_RECT.left + self.REAL_RECT.w/2, self.REAL_RECT.top + self.REAL_RECT.h/2]
+        pos[0] -= width/2
+        pos[1] -= height/2
+        pos[1] += self.ur(20, y=True)
 
         self.screen.fill((max((1-(3*p)),0) * 200, max((1-(4*p)),0) * 200, (1-p) * 200))
-        pygame.draw.rect(self.screen, (p * 240, p * 240, 240), (self.REAL_RECT.left,self. REAL_RECT.top, width, self.REAL_RECT.h))
+        
+        pygame.draw.rect(self.screen, ((p**2) * 240, (p**2) * 240, p * 240), pos + [width, height])
+        
         self.screen.blit(self.puzzleVisionLogo, (self.REAL_RECT.left + self.REAL_RECT.w//2 - self.puzzleVisionLogo.get_width()//2, self.REAL_RECT.top + self.REAL_RECT.h//2 - self.puzzleVisionLogo.get_height()//2), None, pygame.BLEND_MULT)
 
         self.loadingRotation += 1
@@ -116,6 +129,10 @@ class Main:
 
         self.importDisappointed()
 
+        self.importRealistic()
+
+        self.importGeneralMunchkinMan()
+
         self.importVideos()
 
     def importTechnicals(self):
@@ -141,11 +158,12 @@ class Main:
         self.gradientBounds = int(2 * self.REAL_RECT.w)
         self.gradientSurface = pygame.Surface((self.gradientBounds, self.gradientBounds), pygame.SRCALPHA)
         center = [self.gradientBounds / 2, self.gradientBounds / 2]
-        for radius in range(self.gradientBounds // 2, 0, -1):
-            opacity = 255 * (1 - radius / (self.gradientBounds // 2))
-            color = (239, 238, 231, int(opacity))
-            pygame.draw.circle(self.gradientSurface, color, center, radius)
-            self.setLoadingScreenAt((self.gradientBounds//2 - radius) / (self.gradientBounds//2))
+        if not DEVMODE :
+            for radius in range(self.gradientBounds // 2, 0, -1):
+                opacity = 255 * (1 - radius / (self.gradientBounds // 2))
+                color = (239, 238, 231, int(opacity))
+                pygame.draw.circle(self.gradientSurface, color, center, radius)
+                self.setLoadingScreenAt((self.gradientBounds//2 - radius) / (self.gradientBounds//2))
 
     def importDisappointed(self):
         # FOREHEAD
@@ -167,6 +185,48 @@ class Main:
         self.disappointedRightCheekImage = pygame.transform.scale(self.disappointedRightCheekImage, self.ur([22, 54], x=True, y=True))
         self.disappointedLipImage = pygame.image.load("source/puzzles_disappointed_lip.svg").convert_alpha()
         self.disappointedLipImage = pygame.transform.scale(self.disappointedLipImage, self.ur([308, 19], x=True, y=True))
+
+    def importRealistic(self):
+        # REALISTIC
+        self.realisticImage = pygame.image.load("source/puzzles_realistic.png").convert_alpha()
+        self.realisticImage = pygame.transform.scale(self.realisticImage, self.REAL_RECT.size)
+
+    def importGeneralMunchkinMan(self):
+        # EYEBROWS
+        self.larryLeftEyebrowImage = pygame.image.load("source/puzzles_obbygooby_lefteyebrow.svg").convert_alpha()
+        self.larryLeftEyebrowImage = pygame.transform.scale(self.larryLeftEyebrowImage, self.ur([488, 105], x=True, y=True))
+        self.larryRightEyebrowImage = pygame.image.load("source/puzzles_obbygooby_righteyebrow.svg").convert_alpha()
+        self.larryRightEyebrowImage = pygame.transform.scale(self.larryRightEyebrowImage, self.ur([510, 112], x=True, y=True))
+
+        # LEFT EYE
+        self.larryLeftEyeImage = pygame.image.load("source/puzzles_obbygooby_lefteye.png").convert_alpha()
+        self.larryLeftEyeImage = pygame.transform.scale(self.larryLeftEyeImage, self.ur([423, 97], x=True, y=True))
+        self.larryLeftPupilImage = pygame.image.load("source/puzzles_obbygooby_leftpupil.svg").convert_alpha()
+        self.larryLeftPupilImage = pygame.transform.scale(self.larryLeftPupilImage, self.ur([157, 156], x=True, y=True))
+
+        # RIGHT EYE
+        self.larryRightEyeImage = pygame.image.load("source/puzzles_obbygooby_righteye.png").convert_alpha()
+        self.larryRightEyeImage = pygame.transform.scale(self.larryRightEyeImage, self.ur([427, 97], x=True, y=True))
+        self.larryRightPupilImage = pygame.image.load("source/puzzles_obbygooby_rightpupil.png").convert_alpha()
+        self.larryRightPupilImage = pygame.transform.scale(self.larryRightPupilImage, self.ur([158, 156], x=True, y=True))
+
+        # NOSE        
+        self.larryNoseImage = pygame.image.load("source/puzzles_obbygooby_nose.svg").convert_alpha()
+        self.larryNoseImage = pygame.transform.scale(self.larryNoseImage, self.ur([85, 268], x=True, y=True))
+
+        # MOUTH
+        self.larryMouthImage = pygame.image.load("source/puzzles_obbygooby_mouth.svg").convert_alpha()
+        self.larryMouthImage = pygame.transform.scale(self.larryMouthImage, self.ur([202, 16], x=True, y=True))
+
+        self.larryUpLipImage = pygame.image.load("source/puzzles_obbygooby_uplip.svg").convert_alpha()
+        self.larryUpLipImage = pygame.transform.scale(self.larryUpLipImage, self.ur([830, 147], x=True, y=True))
+        self.larryDownLipImage = pygame.image.load("source/puzzles_obbygooby_downlip.svg").convert_alpha()
+        self.larryDownLipImage = pygame.transform.scale(self.larryDownLipImage, self.ur([433, 99], x=True, y=True))
+
+        self.larryLeftCheekImage = pygame.image.load("source/puzzles_obbygooby_leftcheek.svg").convert_alpha()
+        self.larryLeftCheekImage = pygame.transform.scale(self.larryLeftCheekImage, self.ur([12, 57], x=True, y=True))
+        self.larryRightCheekImage = pygame.image.load("source/puzzles_obbygooby_rightcheek.svg").convert_alpha()
+        self.larryRightCheekImage = pygame.transform.scale(self.larryRightCheekImage, self.ur([18, 55], x=True, y=True))
     
     def importVideos(self):
         ## Noise video
@@ -184,7 +244,7 @@ class Main:
                 self.joysticks.append(joy)
 
             if event.type == pygame.JOYBUTTONDOWN:
-                globals = [ globalState.DEFAULT, globalState.VOLUME, globalState.STATIC, globalState.PLEASE_STAND_BY, globalState.NO_SIGNAL, globalState.BLANK_LIGHT, globalState.DISAPPOINTED, globalState.REALISTIC, globalState.MR_WINKY_WHIPPY_LIPPY_JIBIDY]
+                globals = [ globalState.DEFAULT, globalState.VOLUME, globalState.STATIC, globalState.PLEASE_STAND_BY, globalState.NO_SIGNAL, globalState.BLANK_LIGHT, globalState.DISAPPOINTED, globalState.REALISTIC, globalState.LARRY]
                 match event.button:
                     case self.R1 :
                         state = globals.index(self.currentState)
@@ -238,6 +298,10 @@ class Main:
                 self.showBlankLight()
             case globalState.DISAPPOINTED :
                 self.showDisappointed()
+            case globalState.REALISTIC :
+                self.showRealistic()
+            case globalState.LARRY :
+                self.showLilJimBob()
 
         # Afficher les changements
         pygame.display.update()
@@ -345,6 +409,89 @@ class Main:
         pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * 50
         self.screen.blit(self.disappointedLipImage, pos)
 
+    def showRealistic(self):
+        self.screen.blit(self.realisticImage, self.REAL_RECT)
+
+    def showLilJimBob(self):
+        eyeMovementX = 80
+        eyeMovementY = 40
+
+        # EYEBROWS
+        pos = self.ur([258, 29], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY
+        self.screen.blit(self.larryLeftEyebrowImage, pos)
+
+        pos = self.ur([785, 35], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY
+        self.screen.blit(self.larryRightEyebrowImage, pos)
+
+        # EYES
+        rightEye = self.larryRightEyeImage.copy()
+        leftEye = self.larryLeftEyeImage.copy()
+
+        pos = [self.larryLeftEyeImage.get_width()/2,self.larryLeftEyeImage.get_height()/2]
+        pos[0] += -self.larryLeftPupilImage.get_width()/2 + self.eyeShiftRatioX * eyeMovementX * 2
+        pos[1] += -self.larryLeftPupilImage.get_height()/2 + self.eyeShiftRatioY + self.eyeShiftRatioY * eyeMovementY * 2
+        surface = leftEye.copy()
+        surface.fill((255,255,255))
+        surface.blit(self.larryLeftPupilImage, pos)
+        leftEye.blit(surface, (0,0), None, pygame.BLEND_RGBA_MULT)
+
+        pos = [self.larryRightEyeImage.get_width()/2,self.larryRightEyeImage.get_height()/2]
+        pos[0] += -self.larryRightPupilImage.get_width()/2 + self.eyeShiftRatioX * eyeMovementX * 2
+        pos[1] += -self.larryRightPupilImage.get_height()/2 + self.eyeShiftRatioY * eyeMovementY * 2
+        surface = rightEye.copy()
+        surface.fill((255,255,255))
+        surface.blit(self.larryRightPupilImage, pos)
+        rightEye.blit(surface, (0,0), None, pygame.BLEND_RGBA_MULT)
+
+        pos = self.ur([278, 130], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY
+        self.screen.blit(leftEye, pos)
+
+        pos = self.ur([830, 130], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY
+        self.screen.blit(rightEye, pos)
+
+        # NOSE
+        pos = self.ur([648, 304], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX / 2
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY / 2
+        self.screen.blit(self.larryNoseImage, pos)
+
+        # MOUTH
+        pos = self.ur([376, 632], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX / 2
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY / 2
+        self.screen.blit(self.larryUpLipImage, pos)
+
+        pos = self.ur([361, 753], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX / 2
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY / 2
+        self.screen.blit(self.larryLeftCheekImage, pos)
+
+        mouth = self.larryMouthImage.copy()
+        mouth = pygame.transform.scale(mouth, (mouth.get_width(),mouth.get_height()*5*self.mouthShiftRatio + mouth.get_height()))
+
+        pos = self.ur([690, 771], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX / 2
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY / 2
+        self.screen.blit(mouth, pos)
+
+        pos = self.ur([1211, 753], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX / 2
+        pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY / 2
+        self.screen.blit(self.larryRightCheekImage, pos)
+
+        pos = self.ur([589, 830], True,True)
+        pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovementX / 2
+        pos[1] += mouth.get_height() + self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovementY / 2
+        self.screen.blit(self.larryDownLipImage, pos)
+
     def run(self):
         while self.isRunning :
             self.handling_events()
@@ -362,7 +509,7 @@ class Main:
                 currentValue = value if not y else value[0] ## Au cas où si c'est une liste
                 finalValue = (currentValue/1920) * self.screen.get_width()
                 if not y : return finalValue
-                else : second = finalValue;
+                else : second = finalValue
             if y:
                 currentValue = value if not x else value[1] ## Au cas où si c'est une liste
                 finalValue = (currentValue/1080) * self.screen.get_height()

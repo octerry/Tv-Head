@@ -1,0 +1,8 @@
+<svg width="159" height="156" viewBox="0 0 159 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="79.1616" cy="78" rx="79.1607" ry="78" fill="#25FEE5"/>
+<mask id="stroke0_285_15" fill="white">
+<path d="M0.000839233 78C0.000839233 121.078 35.4423 156 79.1616 156C122.881 156 158.322 121.078 158.322 78C158.322 34.9218 122.881 0 79.1616 0C35.4423 0 0.000839233 34.9218 0.000839233 78Z"/>
+</mask>
+<ellipse cx="79.1616" cy="78" rx="79.1607" ry="78" stroke-width="14" stroke="black" mask="url(#stroke0_285_15)"/>
+<ellipse cx="79.0547" cy="77.7402" rx="37.5" ry="38" fill="black"/>
+</svg>
