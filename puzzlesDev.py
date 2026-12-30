@@ -149,6 +149,17 @@ class Main:
         self.happyLeftStarImage = self.loadImage("source/puzzles_happy_leftstar.svg",[149, 147])
         self.happyRightStarImage = self.loadImage("source/puzzles_happy_rightstar.svg",[231, 229])
 
+        #DOT EYES
+        self.dotEyeImage = self.loadImage("source/puzzles_dot_eye.svg",[160, 310])
+        self.dotLeftEyebrowImage = self.loadImage("source/puzzles_dot_lefteyebrow.svg",[176, 57])
+        self.dotRightEyebrowImage = self.loadImage("source/puzzles_dot_righteyebrow.svg",[167,41])
+
+        # LINER EYES
+        self.linerPupilImage = self.loadImage("source/puzzles_liner_pupil.svg",[23,23])
+        self.linerIrisImage = self.loadImage("source/puzzles_liner_iris.png",[111,107])
+        self.linerLeftEyeImage = self.loadImage("source/puzzles_liner_lefteye.svg",[335,547])
+        self.linerRightEyeImage = self.loadImage("source/puzzles_liner_righteye.svg",[273,486])
+
     def importTechnicals(self):
         # ICON VOLUME
         self.volumeIconImage = pygame.image.load("source/puzzles_volume.svg").convert_alpha()
@@ -346,6 +357,61 @@ class Main:
                 pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
                 pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
                 self.screen.blit(self.defaultRightEyeImage, pos)
+
+            case eyesState.DOT :
+                eyeMovement = self.ur([200,120], True,True)            
+
+                pos = self.ur([466, 23], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/4
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/4
+                self.screen.blit(self.dotLeftEyebrowImage, pos)
+
+                pos = self.ur([829, 26], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]/4
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]/4
+                self.screen.blit(self.dotRightEyebrowImage, pos)
+                
+                pos = self.ur([521, 276], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.dotEyeImage, pos)
+
+                pos = self.ur([803, 276], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(self.dotEyeImage, pos)
+
+            case eyesState.LINER :
+                eyeMovement = self.ur([140,60], True,True)
+
+                leftEye = self.linerLeftEyeImage.copy()
+                rightEye = self.linerRightEyeImage.copy()
+
+                pos = [self.linerIrisImage.get_width()/2 - self.linerPupilImage.get_width()/2, self.linerIrisImage.get_height()/2 - self.linerPupilImage.get_height()/2]
+                pos[0] += self.eyeShiftRatioX * self.linerIrisImage.get_width()/4
+                pos[1] += self.eyeShiftRatioY * self.linerIrisImage.get_height()/4
+                pupil = self.linerIrisImage.copy()
+                pupil.blit(self.linerPupilImage, pos)
+
+                pos = self.ur([118, 340], True,True)
+                pos[0] += self.eyeShiftRatioX * 60
+                pos[1] += self.eyeShiftRatioY * 60
+                leftEye.blit(pupil, pos)
+
+                pos = self.ur([125,346], True,True)
+                pos[0] += self.eyeShiftRatioX * 60 + self.eyeShiftRatioX * self.linerIrisImage.get_width()/4
+                pos[1] += self.eyeShiftRatioY * 60 + self.eyeShiftRatioY * self.linerIrisImage.get_height()/4
+                rightEye.blit(self.linerPupilImage, pos)
+
+                pos = self.ur([414, 42], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(leftEye, pos)   
+
+                pos = self.ur([834, 73], True,True)
+                pos[0] += self.REAL_RECT.left + self.eyeShiftRatioX * eyeMovement[0]
+                pos[1] += self.REAL_RECT.top + self.eyeShiftRatioY * eyeMovement[1]
+                self.screen.blit(rightEye, pos)
 
             case eyesState.HAPPY :
                 eyeMovement = self.ur([140,60], True,True)            
