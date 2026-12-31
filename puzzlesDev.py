@@ -192,6 +192,9 @@ class Main:
         # CAT MOUTH :3
         self.catMouthImage = self.loadImage("source/puzzles_cat_mouth.svg",[1620,833])
 
+        # V MOUTH :|
+        self.vMouthImage = self.loadImage("source/puzzles_v_mouth.svg",[1641,484])
+
     def importTechnicals(self):
         # ICON VOLUME
         self.volumeIconImage = self.loadImage("source/puzzles_volume.svg",[421, 386])
@@ -372,7 +375,7 @@ class Main:
                 mouth = self.defaultMouthImage.copy()
                 surface = mouth.copy()
 
-                rect = [0,0,self.ur(440,x=True),self.defaultMouthImage.get_height()]
+                rect = [0,0,self.defaultMouthImage.get_width()/4,self.defaultMouthImage.get_height()]
                 pygame.draw.rect(surface, CYAN, rect)
                 pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
 
@@ -471,6 +474,34 @@ class Main:
                 pos = self.ur([0,0], True,True)
                 pos[0] += self.REAL_RECT.left
                 pos[1] += self.REAL_RECT.bottom - mouth.get_height()*.6
+                self.screen.blit(mouth, pos)
+
+            case mouthState.V :
+                mouth = self.vMouthImage.copy()
+                surface = mouth.copy()
+
+                rect = [0,0,self.vMouthImage.get_width()/4,self.vMouthImage.get_height()]
+                pygame.draw.rect(surface, CYAN, rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                rect[0] += rect[2] - 1
+                pygame.draw.rect(surface, GREEN, rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                rect[0] += rect[2] - 1
+                pygame.draw.rect(surface, MAGENTA, rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                rect[0] += rect[2] -1 
+                pygame.draw.rect(surface, RED, rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                mouth = pygame.transform.scale(mouth, (mouth.get_width(),mouth.get_height()*(self.mouthShiftRatio*.5 + .5)))
+
+                pos = [self.ur(0, x=True), self.REAL_RECT.bottom]
+                pos[0] += self.REAL_RECT.left
+                pos[1] -= mouth.get_height()
+                mouth.blit(surface, (0,0), None, pygame.BLEND_RGBA_MULT)
                 self.screen.blit(mouth, pos)
 
         match self.currentEyes :
