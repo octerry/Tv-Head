@@ -195,6 +195,9 @@ class Main:
         # V MOUTH :|
         self.vMouthImage = self.loadImage("source/puzzles_v_mouth.svg",[1641,484])
 
+        # DIAGONAL MOUTH :V
+        self.diagonalMouthImage = self.loadImage("source/puzzles_diagonal_mouth.svg",[1150,653])
+
     def importTechnicals(self):
         # ICON VOLUME
         self.volumeIconImage = self.loadImage("source/puzzles_volume.svg",[421, 386])
@@ -504,6 +507,41 @@ class Main:
                 mouth.blit(surface, (0,0), None, pygame.BLEND_RGBA_MULT)
                 self.screen.blit(mouth, pos)
 
+            case mouthState.DIAGONAL :
+                mouth = self.diagonalMouthImage.copy()
+                surface = pygame.Surface( self.REAL_RECT.size )
+
+                center = [self.REAL_RECT.w*.75,self.REAL_RECT.h*.25]
+                points = [(0,0), (0,self.REAL_RECT.h//2), center]
+                pygame.draw.polygon(surface, YELLOW, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (0,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, CYAN, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w//4,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, GREEN, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w*2//4,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, MAGENTA, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w*3//4,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, RED, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                pos = [0, -mouth.get_height()*.88]
+                pos[0] += (1-self.mouthShiftRatio) * mouth.get_width()//5
+                pos[1] += self.mouthShiftRatio * mouth.get_width()//5
+                mouth.blit(surface, pos, None, pygame.BLEND_RGBA_MULT)
+
+                pos = [self.ur(0, x=True), self.REAL_RECT.bottom]
+                pos[0] += self.REAL_RECT.left - (1-self.mouthShiftRatio) * mouth.get_width()//5
+                pos[1] += (1-self.mouthShiftRatio) * mouth.get_width()//5 - mouth.get_height()
+                self.screen.blit(mouth, pos)
+
         match self.currentEyes :
             case eyesState.DEFAULT :
                 eyeMovement = self.ur([140,60], True,True)            
@@ -641,7 +679,7 @@ class Main:
                 self.screen.blit(rightEye, pos)
 
             case eyesState.SUNGLASSES :
-                eyeMovement = self.ur([40,20], True,True) 
+                eyeMovement = self.ur([40,20], True,True)
 
                 pos = [self.REAL_RECT.top, self.REAL_RECT.left]
                 pos[0] += self.eyeShiftRatioX * eyeMovement[0]
