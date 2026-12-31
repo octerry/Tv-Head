@@ -174,6 +174,10 @@ class Main:
         # SUNGLASSES
         self.sunglassesImage = self.loadImage("source/puzzles_sunglasses.png",[1600,641])
 
+
+        # DEFAULT MOUTH
+        self.defaultMouthImage = self.loadImage("source/puzzles_default_mouth.svg",[1623,440])
+
     def importTechnicals(self):
         # ICON VOLUME
         self.volumeIconImage = self.loadImage("source/puzzles_volume.svg",[421, 386])
@@ -263,6 +267,7 @@ class Main:
             if event.type == pygame.JOYBUTTONDOWN:
                 globals = [ globalState.DEFAULT, globalState.VOLUME, globalState.STATIC, globalState.PLEASE_STAND_BY, globalState.NO_SIGNAL, globalState.BLANK_LIGHT, globalState.DISAPPOINTED, globalState.REALISTIC, globalState.LARRY]
                 eyes = [ eyesState.DEFAULT, eyesState.DOT, eyesState.LINER, eyesState.HAPPY, eyesState.CONFUSED, eyesState.SMIRK, eyesState.SUNGLASSES ]
+                mouthes = [ mouthState.DEFAULT, mouthState.U, mouthState.CAT, mouthState.V, mouthState.DIAGONAL]
                 match event.button:
                     case self.R1 :
                         state = globals.index(self.currentState)
@@ -279,7 +284,7 @@ class Main:
                     case self.RIGHT :
                         if self.currentState == globalState.VOLUME :
                             self.volumeRatio += 1/24 if self.volumeRatio < 1 else 0
-                        else :
+                        elif self.currentState == globalState.DEFAULT :
                             eye = eyes.index(self.currentEyes)
                             eye += 1
                             if eye > 6 : eye = 0
@@ -287,11 +292,23 @@ class Main:
                     case self.LEFT :
                         if self.currentState == globalState.VOLUME :
                             self.volumeRatio -= 1/24 if self.volumeRatio > 0 else 0
-                        else :
+                        elif self.currentState == globalState.DEFAULT :
                             eye = eyes.index(self.currentEyes)
                             eye -= 1
                             if eye < 0 : eye = 6
                             self.currentEyes = eyes[eye]
+                    case self.UP :
+                        if self.currentState == globalState.DEFAULT :
+                            mouth = mouthes.index(self.currentMouth)
+                            mouth += 1
+                            if mouth > 4 : mouth = 0
+                            self.currentMouth = mouthes[mouth]
+                    case self.DOWN :
+                        if self.currentState == globalState.DEFAULT :
+                            mouth = mouthes.index(self.currentMouth)
+                            mouth -= 1
+                            if mouth < 0 : mouth = 4
+                            self.currentMouth = mouthes[mouth]
                 if self.currentState == globalState.STATIC :
                     self.noiseVideo.restart()
                 else :
@@ -336,6 +353,35 @@ class Main:
         pygame.draw.polygon(self.screen, (239, 239, 231), self.bgPolygon)
 
     def showDefaultFace(self):
+        match self.currentMouth :
+            case mouthState.DEFAULT :
+                mouth = self.defaultMouthImage.copy()
+                surface = mouth.copy()
+
+                rect = [0,0,self.ur(440,x=True),self.defaultMouthImage.get_height()]
+                pygame.draw.rect(surface, (28, 255, 239), rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                rect[0] += rect[2] - 1
+                pygame.draw.rect(surface, (24, 255, 146), rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                rect[0] += rect[2] - 1
+                pygame.draw.rect(surface, (242, 124, 215), rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                rect[0] += rect[2] -1 
+                pygame.draw.rect(surface, (234, 14, 95), rect)
+                pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
+
+                mouth = pygame.transform.scale(mouth, (mouth.get_width(),mouth.get_height()*(self.mouthShiftRatio*.5 + .5)))
+
+                pos = [self.ur(0, x=True), self.REAL_RECT.bottom]
+                pos[0] += self.REAL_RECT.left
+                pos[1] -= mouth.get_height()
+                mouth.blit(surface, (0,0), None, pygame.BLEND_RGBA_MULT)
+                self.screen.blit(mouth, pos)
+
         match self.currentEyes :
             case eyesState.DEFAULT :
                 eyeMovement = self.ur([140,60], True,True)            
