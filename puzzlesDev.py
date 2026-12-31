@@ -10,6 +10,13 @@ from enum import Enum
 SCREEN = 0
 DEVMODE = True
 
+YELLOW = (255, 237, 72)
+CYAN = (28, 255, 239)
+GREEN = (24, 255, 146)
+MAGENTA = (242, 124, 215)
+RED = (234, 14, 95)
+BLUE = (59, 141, 233)
+
 class eyesState(Enum):
     DEFAULT = 0
     DOT = 1
@@ -181,6 +188,9 @@ class Main:
 
         # U MOUTH :)
         self.uMouthImage = self.loadImage("source/puzzles_u_mouth.svg",[1722,1058])
+
+        # CAT MOUTH :3
+        self.catMouthImage = self.loadImage("source/puzzles_cat_mouth.svg",[1620,833])
 
     def importTechnicals(self):
         # ICON VOLUME
@@ -363,19 +373,19 @@ class Main:
                 surface = mouth.copy()
 
                 rect = [0,0,self.ur(440,x=True),self.defaultMouthImage.get_height()]
-                pygame.draw.rect(surface, (28, 255, 239), rect)
+                pygame.draw.rect(surface, CYAN, rect)
                 pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
 
                 rect[0] += rect[2] - 1
-                pygame.draw.rect(surface, (24, 255, 146), rect)
+                pygame.draw.rect(surface, GREEN, rect)
                 pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
 
                 rect[0] += rect[2] - 1
-                pygame.draw.rect(surface, (242, 124, 215), rect)
+                pygame.draw.rect(surface, MAGENTA, rect)
                 pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
 
                 rect[0] += rect[2] -1 
-                pygame.draw.rect(surface, (234, 14, 95), rect)
+                pygame.draw.rect(surface, RED, rect)
                 pygame.draw.rect(surface, (0, 0, 0), rect, int(self.ur(5,x=True)))
 
                 mouth = pygame.transform.scale(mouth, (mouth.get_width(),mouth.get_height()*(self.mouthShiftRatio*.5 + .5)))
@@ -392,27 +402,27 @@ class Main:
 
                 center = mouth.get_rect().midtop
                 points = [[0,0],[0,mouth.get_height()//3],center]
-                pygame.draw.polygon(surface, (255,237,72), points)
+                pygame.draw.polygon(surface, YELLOW, points)
                 pygame.draw.polygon(surface, (0, 0, 0), points, int(self.ur(5, x=True)))
 
                 points = [points[1], mouth.get_rect().bottomleft, [mouth.get_width()//10,mouth.get_height()], center]
-                pygame.draw.polygon(surface, (28,255,239), points)
+                pygame.draw.polygon(surface, CYAN, points)
                 pygame.draw.polygon(surface, (0, 0, 0), points, int(self.ur(5, x=True)))
 
                 points = [points[2], mouth.get_rect().midbottom, center]
-                pygame.draw.polygon(surface, (24,255,146), points)
+                pygame.draw.polygon(surface, GREEN, points)
                 pygame.draw.polygon(surface, (0, 0, 0), points, int(self.ur(5, x=True)))
 
                 points = [points[1], [mouth.get_width()*.9,mouth.get_height()], center]
-                pygame.draw.polygon(surface, (242,124,215), points)
+                pygame.draw.polygon(surface, MAGENTA, points)
                 pygame.draw.polygon(surface, (0, 0, 0), points, int(self.ur(5, x=True)))
 
                 points = [points[1], mouth.get_rect().bottomright, [mouth.get_width(),mouth.get_height()//3], center]
-                pygame.draw.polygon(surface, (234,14,95), points)
+                pygame.draw.polygon(surface, RED, points)
                 pygame.draw.polygon(surface, (0, 0, 0), points, int(self.ur(5, x=True)))
 
                 points = [points[2], [mouth.get_width(),0], center]
-                pygame.draw.polygon(surface, (59,141,233), points)
+                pygame.draw.polygon(surface, BLUE, points)
                 pygame.draw.polygon(surface, (0, 0, 0), points, int(self.ur(5, x=True)))
 
                 mouth.blit(surface, (0,0), None, pygame.BLEND_RGBA_MULT)
@@ -421,6 +431,46 @@ class Main:
                 pos = self.ur([0,0], True,True)
                 pos[0] += self.REAL_RECT.left
                 pos[1] += self.REAL_RECT.bottom - mouth.get_height()
+                self.screen.blit(mouth, pos)
+
+            case mouthState.CAT :
+                mouth = self.catMouthImage.copy()
+                surface = pygame.Surface(self.REAL_RECT.size)
+
+                center = [self.REAL_RECT.w//2, -self.REAL_RECT.h]
+                points = [(0,0), (0,self.REAL_RECT.h//2), center]
+                pygame.draw.polygon(surface, YELLOW, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (0,self.REAL_RECT.h), (self.REAL_RECT.w*1/6,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, CYAN, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[2], (self.REAL_RECT.w*3/6,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, GREEN, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w*5/6,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, MAGENTA, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w,self.REAL_RECT.h), (self.REAL_RECT.w, self.REAL_RECT.h//2), center]
+                pygame.draw.polygon(surface, RED, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[2], (self.REAL_RECT.w, 0), center]
+                pygame.draw.polygon(surface, BLUE, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                mouth = pygame.transform.scale(mouth, (mouth.get_width(), mouth.get_height()*(self.mouthShiftRatio*.5 + 1)))
+
+                pos = self.ur((10,10), True,True)
+                pos[1] += mouth.get_height()*.6 - self.REAL_RECT.w//2
+                mouth.blit(surface, pos, None, pygame.BLEND_RGBA_MULT)
+
+                pos = self.ur([0,0], True,True)
+                pos[0] += self.REAL_RECT.left
+                pos[1] += self.REAL_RECT.bottom - mouth.get_height()*.6
                 self.screen.blit(mouth, pos)
 
         match self.currentEyes :
