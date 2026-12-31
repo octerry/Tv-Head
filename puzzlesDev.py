@@ -198,6 +198,9 @@ class Main:
         # DIAGONAL MOUTH :V
         self.diagonalMouthImage = self.loadImage("source/puzzles_diagonal_mouth.svg",[1150,653])
 
+        # SMILY MOUTH :D
+        self.smilyMouthImage = self.loadImage("source/puzzles_smily_mouth.svg",[1628,1000])
+
     def importTechnicals(self):
         # ICON VOLUME
         self.volumeIconImage = self.loadImage("source/puzzles_volume.svg",[421, 386])
@@ -540,6 +543,41 @@ class Main:
                 pos = [self.ur(0, x=True), self.REAL_RECT.bottom]
                 pos[0] += self.REAL_RECT.left - (1-self.mouthShiftRatio) * mouth.get_width()//5
                 pos[1] += (1-self.mouthShiftRatio) * mouth.get_width()//5 - mouth.get_height()
+                self.screen.blit(mouth, pos)
+
+            case mouthState.SMILY :
+                mouth = self.smilyMouthImage.copy()
+                surface = pygame.Surface( self.REAL_RECT.size )
+
+                center = [self.REAL_RECT.w//2, self.REAL_RECT.h*.25]
+                points = [(0,self.REAL_RECT.h*1/5), (0,self.REAL_RECT.h//2), center]
+                pygame.draw.polygon(surface, YELLOW, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (0,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, CYAN, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w//2,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, GREEN, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w,self.REAL_RECT.h), center]
+                pygame.draw.polygon(surface, MAGENTA, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w,self.REAL_RECT.h//2), center]
+                pygame.draw.polygon(surface, RED, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                points = [points[1], (self.REAL_RECT.w,self.REAL_RECT.h*.25), center]
+                pygame.draw.polygon(surface, BLUE, points)
+                pygame.draw.polygon(surface, (0,0,0), points, int(self.ur(5, x=True)))
+
+                mouth = pygame.transform.scale(mouth, (mouth.get_width(), mouth.get_height()*(1.25 - self.mouthShiftRatio*.25)))
+                mouth.blit(surface, (5,10), None, pygame.BLEND_RGBA_MULT)
+
+                pos = [self.REAL_RECT.left, self.REAL_RECT.top]
                 self.screen.blit(mouth, pos)
 
         match self.currentEyes :
